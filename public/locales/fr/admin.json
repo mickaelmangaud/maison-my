@@ -1,3 +1,5 @@
 {
-  "pageTitle": "Admin"
+  "pageTitle": "Admin",
+  "forbidden": "Accès refusé",
+  "error": "Une erreur est survenue"
 }

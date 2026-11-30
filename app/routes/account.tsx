@@ -1,5 +1,5 @@
 import { useLoaderData, useNavigate, useOutletContext } from '@remix-run/react';
-import { LoaderFunctionArgs, MetaFunction, redirect } from '@remix-run/node';
+import { data, LoaderFunctionArgs, MetaFunction, redirect } from '@remix-run/node';
 import { useTranslation } from 'react-i18next';
 import { createSupabaseServerClient } from '~/lib/supabase.server';
 import styles from '~/styles/account.module.scss';
@@ -15,9 +15,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
   const { user, headers } = await createSupabaseServerClient(request);
   if (!user) {
-    return redirect('/signin');
+    return redirect('/signin', { headers });
   }
-  return { user, pageTitle, headers };
+  return data({ user, pageTitle }, { headers });
 }
 
 export const meta: MetaFunction<typeof loader> = ({ data }) => {

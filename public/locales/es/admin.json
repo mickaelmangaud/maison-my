@@ -1,1 +1,4 @@
-{}
+{
+  "forbidden": "Acceso denegado",
+  "error": "Se ha producido un error"
+}

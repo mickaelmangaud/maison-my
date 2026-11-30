@@ -1,1 +1,4 @@
-{}
+{
+  "forbidden": "Access denied",
+  "error": "Something went wrong"
+}
