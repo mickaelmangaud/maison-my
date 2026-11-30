@@ -39,7 +39,7 @@ WORKDIR /myapp
 COPY --from=deps /myapp/node_modules /myapp/node_modules
 
 ADD . .
-RUN yarn build
+RUN DOCKER_BUILD=1 yarn build
 
 # Finally, build the production image with minimal footprint
 
@@ -51,7 +51,7 @@ COPY --from=production-deps /myapp/node_modules /myapp/node_modules
 
 COPY --from=build /myapp/build /myapp/build
 COPY --from=build /myapp/public /myapp/public
-ADD . .
+ADD package.json ./
 
 # Run the server directly so the runtime image never needs to download Yarn
 CMD ["node_modules/.bin/remix-serve", "build/server/index.js"]

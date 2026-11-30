@@ -22,8 +22,8 @@ export default defineConfig({
         v3_lazyRouteDiscovery: true,
         v3_singleFetch: true,
       },
-      // Vercel preset only on Vercel: elsewhere (Docker, local) keep build/server/index.js for remix-serve
-      presets: process.env.VERCEL ? [vercelPreset()] : [],
+      // Vercel preset by default; the Docker build sets DOCKER_BUILD=1 to keep build/server/index.js for remix-serve
+      presets: process.env.DOCKER_BUILD ? [] : [vercelPreset()],
       ignoredRouteFiles: ['**/*.css'],
       appDirectory: 'app',
       buildDirectory: 'build',
