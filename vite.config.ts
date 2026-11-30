@@ -5,6 +5,12 @@ import tsConfigPaths from 'vite-tsconfig-paths';
 import { vercelPreset } from '@vercel/remix/vite';
 import eslint from '@nabla/vite-plugin-eslint';
 
+declare module '@remix-run/node' {
+  interface Future {
+    v3_singleFetch: true;
+  }
+}
+
 export default defineConfig({
   plugins: [
     // remixDevTools(),
@@ -16,7 +22,8 @@ export default defineConfig({
         v3_lazyRouteDiscovery: true,
         v3_singleFetch: true,
       },
-      presets: [vercelPreset()],
+      // Vercel preset only on Vercel: elsewhere (Docker, local) keep build/server/index.js for remix-serve
+      presets: process.env.VERCEL ? [vercelPreset()] : [],
       ignoredRouteFiles: ['**/*.css'],
       appDirectory: 'app',
       buildDirectory: 'build',

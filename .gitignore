@@ -16,3 +16,9 @@ node_modules/
 build/
 .env
 .DS_Store
+
+# npm lockfile (this project uses Yarn 4)
+package-lock.json
+
+# Vercel build output (machine-specific paths)
+.vercel/

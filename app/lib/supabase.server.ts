@@ -42,9 +42,13 @@ export const createSupabaseServerClient = async (request: Request): Promise<Supa
     error: userError,
   } = await supabaseClient.auth.getUser();
 
-  if (!sessionError && !userError) {
-    const jwt = jwtDecode<JwtType>(session?.access_token || '');
-    role = jwt.user_role;
+  if (!sessionError && !userError && session?.access_token) {
+    try {
+      role = jwtDecode<JwtType>(session.access_token).user_role ?? 'user';
+    } catch {
+      // Malformed token: treat the visitor as a regular user
+      role = 'user';
+    }
   }
 
   return { supabaseClient, headers, session, user, role };
